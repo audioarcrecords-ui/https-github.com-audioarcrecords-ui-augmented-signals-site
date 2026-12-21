@@ -7,7 +7,8 @@
  *  letter, and hauled up into the dark. This is meant to read as
  *  a threat, not a mascot.
  *  All audio synthesized live with the Web Audio API — no files.
- *  Runs once per session, skippable, respects reduced-motion.
+ *  Runs once per browser (first visit only), skippable,
+ *  respects reduced-motion.
  *
  *  Rollback: revert the commits that added this file + its
  *  <script> tag in index.html. Nothing else is touched.
@@ -16,7 +17,16 @@
   "use strict";
 
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const PLAYED  = sessionStorage.getItem("ms-played") === "1";
+  /* first-visit flag: kept in localStorage so the intro plays only once
+     per browser, not once per session. Strictly functional, no tracking. */
+  const PLAYED_KEY = "ms-played";
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+  const PLAYED  = store.get(PLAYED_KEY) === "1" ||
+                  (() => { try { return sessionStorage.getItem(PLAYED_KEY) === "1"; } catch (e) { return false; } })();
   const SOUND_PREF = localStorage.getItem("ms-sound") !== "off"; // default on
 
   /* ── injected styles ─────────────────────────────────────── */
@@ -707,7 +717,7 @@
       setTimeout(() => { canvas.remove(); ship.remove(); dim.remove(); redsweep.remove(); flash.remove(); }, 800);
       if (audio) { audio.fadeOut(3.2); audio.kill(8); }
       unlockEvents.forEach(e => removeEventListener(e, unlockOnce));
-      sessionStorage.setItem("ms-played", "1");
+      store.set(PLAYED_KEY, "1");
       scheduleFlyby();
     }
     skip.onclick = () => { doFlash(true); finish(true); };
@@ -783,7 +793,7 @@
   /* ── entry point ─────────────────────────────────────────── */
   function init() {
     if (REDUCED || PLAYED) { scheduleFlyby(); return; }
-    if (scrollY > 120) { sessionStorage.setItem("ms-played", "1"); scheduleFlyby(); return; }
+    if (scrollY > 120) { store.set(PLAYED_KEY, "1"); scheduleFlyby(); return; }
     if (document.hidden) {
       document.addEventListener("visibilitychange", function onVis() {
         if (!document.hidden) { document.removeEventListener("visibilitychange", onVis); init(); }
@@ -803,7 +813,7 @@
   /* easter egg: double-click the ◈ brand mark to summon the ship again */
   document.addEventListener("dblclick", (e) => {
     if (e.target.closest(".brand") && !document.getElementById("ms-ship")) {
-      sessionStorage.removeItem("ms-played");
+      store.del(PLAYED_KEY);
       scrollTo({ top: 0, behavior: "instant" });
       runSequence();
     }
