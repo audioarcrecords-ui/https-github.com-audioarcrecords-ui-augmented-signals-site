@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#05060d" />
+<title>How to Install VST3 Plugins on Windows and Mac (2027 Guide) | Augmented Signals</title>
+<meta name="description" content="Step-by-step: where VST3 plugins go on Windows and Mac, how to make Ableton, FL Studio, Reaper, Cubase, Bitwig and Studio One find them, and how to fix plugins that won't show up." />
+<link rel="canonical" href="https://augmentedsignals.com/blog/how-to-install-vst3-plugins/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://augmentedsignals.com/blog/how-to-install-vst3-plugins/" />
+<meta property="og:title" content="How to Install VST3 Plugins on Windows and Mac (2027 Guide)" />
+<meta property="og:description" content="Step-by-step: where VST3 plugins go on Windows and Mac, how to make Ableton, FL Studio, Reaper, Cubase, Bitwig and Studio One find them, and how to fix plugins that won't show up." />
+<meta property="og:image" content="https://augmentedsignals.com/assets/plugin.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Install VST3 Plugins on Windows and Mac (2027 Guide)",
+  "description": "Step-by-step: where VST3 plugins go on Windows and Mac, how to make Ableton, FL Studio, Reaper, Cubase, Bitwig and Studio One find them, and how to fix plugins that won't show up.",
+  "image": "https://augmentedsignals.com/assets/plugin.png",
+  "author": { "@type": "Organization", "name": "Augmented Signals" },
+  "publisher": { "@type": "Organization", "name": "Augmented Signals", "url": "https://augmentedsignals.com" },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "mainEntityOfPage": "https://augmentedsignals.com/blog/how-to-install-vst3-plugins/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Where do VST3 plugins go on Windows?","acceptedAnswer":{"@type":"Answer","text":"The standard folder is C:\\Program Files\\Common Files\\VST3. Almost every DAW scans it automatically. A VST3 plugin can be a single .vst3 file or a .vst3 folder; either way, copy the whole thing into that folder."}},
+    {"@type":"Question","name":"Where do VST3 plugins go on Mac?","acceptedAnswer":{"@type":"Answer","text":"Use /Library/Audio/Plug-Ins/VST3 to install for all users, or ~/Library/Audio/Plug-Ins/VST3 (inside your home folder) to install just for your account. Audio Unit versions go in the Components folder next to it."}},
+    {"@type":"Question","name":"Does Logic Pro support VST3?","acceptedAnswer":{"@type":"Answer","text":"No. Logic Pro and GarageBand only load Audio Unit (AU) plugins. If a plugin only comes as VST3, you can't load it in Logic directly; look for an AU version of the plugin instead."}},
+    {"@type":"Question","name":"Why is my VST3 plugin not showing up in my DAW?","acceptedAnswer":{"@type":"Answer","text":"The most common causes are: the plugin is in the wrong folder, the DAW has not rescanned yet, VST3 support is switched off in the DAW settings, the plugin failed a scan and was blocklisted, or it is a 32-bit or Intel-only build your setup can't load. Work through the troubleshooting checklist in this guide in that order."}},
+    {"@type":"Question","name":"Is VST3 better than VST2?","acceptedAnswer":{"@type":"Answer","text":"For most users, yes. VST3 is the current Steinberg standard, it installs to one fixed system folder so DAWs find it reliably, and new plugins are increasingly VST3-only. If a plugin offers both, install the VST3 version unless your DAW only supports VST2."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://augmentedsignals.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://augmentedsignals.com/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "How to Install VST3 Plugins", "item": "https://augmentedsignals.com/blog/how-to-install-vst3-plugins/" }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+<style>
+.article-wrap{max-width:780px;margin:0 auto;padding:6rem 1.5rem 4rem}
+.article-tag{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:#7c6fff;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;display:block}
+.article-wrap h1{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);font-weight:900;color:#fff;line-height:1.3;margin-bottom:1.25rem}
+.article-meta{font-family:'Share Tech Mono',monospace;font-size:.8rem;color:#555;margin-bottom:2.5rem;display:flex;gap:1.5rem;flex-wrap:wrap}
+.article-wrap h2{font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;margin:2.5rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.article-wrap h3{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:600;color:#c8c0ff;margin:2rem 0 .75rem}
+.article-wrap p{font-family:'Share Tech Mono',monospace;font-size:.9rem;color:#bbb;line-height:1.85;margin-bottom:1.25rem}
+.article-wrap ul,.article-wrap ol{font-family:'Share Tech Mono',monospace;font-size:.9rem;color:#bbb;line-height:1.85;padding-left:1.5rem;margin-bottom:1.25rem}
+.article-wrap li{margin-bottom:.4rem}
+.article-wrap strong{color:#fff}
+.plugin-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:1.75rem;margin:2rem 0}
+.plugin-rank{font-family:'Orbitron',sans-serif;font-size:.7rem;color:#7c6fff;letter-spacing:.15em;margin-bottom:.5rem}
+.plugin-card h3{font-family:'Orbitron',sans-serif;font-size:1.1rem;color:#fff;margin:0 0 .75rem}
+.plugin-img-wrap{width:100%;border-radius:8px;overflow:hidden;margin-bottom:.5rem;border:1px solid rgba(255,255,255,.08);background:#0a0a0e}
+.plugin-img-wrap img{width:100%;display:block}
+.plugin-img-credit{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:#555;margin:0 0 1.25rem}
+.plugin-img-credit a{color:#7c6fff;text-decoration:none}
+.plugin-pros{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}
+.pro-tag{background:rgba(124,111,255,.12);border:1px solid rgba(124,111,255,.25);border-radius:4px;padding:.2rem .6rem;font-family:'Share Tech Mono',monospace;font-size:.72rem;color:#a09bff}
+.breadcrumb{font-family:'Share Tech Mono',monospace;font-size:.8rem;color:#555;margin-bottom:2rem}
+.breadcrumb a{color:#7c6fff;text-decoration:none}
+.cta-box{background:rgba(124,111,255,.07);border:1px solid rgba(124,111,255,.2);border-radius:10px;padding:2rem;margin:3rem 0;text-align:center}
+.cta-box p{color:#ccc;margin-bottom:1.25rem}
+.related{margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)}
+.related h2{font-family:'Orbitron',sans-serif;font-size:1rem;color:#fff;margin-bottom:1.25rem;border:none;padding:0}
+.related-links{display:flex;gap:1rem;flex-wrap:wrap}
+.related-links a{font-family:'Share Tech Mono',monospace;font-size:.83rem;color:#7c6fff;text-decoration:none;border:1px solid rgba(124,111,255,.2);border-radius:6px;padding:.5rem 1rem}
+.related-links a:hover{border-color:#7c6fff}
+.compare{width:100%;border-collapse:collapse;margin:1.5rem 0 2rem;font-family:'Share Tech Mono',monospace;font-size:.8rem}
+.compare th,.compare td{border:1px solid rgba(255,255,255,.08);padding:.6rem .7rem;text-align:left;color:#bbb;vertical-align:top}
+.compare th{color:#fff;background:rgba(124,111,255,.08);font-weight:normal}
+.table-scroll{overflow-x:auto}
+.note-box{border-left:3px solid #7c6fff;background:rgba(124,111,255,.06);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:0 8px 8px 0}
+.note-box p{margin:0}
+.article-wrap a{color:#7c6fff}
+.article-wrap code{font-size:.85em;color:#e6e0ff;background:rgba(124,111,255,.1);padding:.1rem .35rem;border-radius:4px;word-break:break-all}
+.article-wrap pre{background:#0a0a12;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.25rem}
+.article-wrap pre code{background:none;padding:0;word-break:normal}
+.faq-q{margin-top:1.5rem}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="/" class="brand"><span class="brand-mark">◈</span><span class="brand-name">AUGMENTED&nbsp;SIGNALS</span></a>
+  <nav class="nav-links">
+    <a href="/voidsynth/">VoidSynth</a>
+    <a href="/glitch-in-time/">Glitch in Time</a>
+    <a href="/#download">Download</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+</header>
+
+<article class="article-wrap">
+  <div class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / How to Install VST3 Plugins</div>
+
+  <span class="article-tag">Tutorial</span>
+  <h1>How to Install VST3 Plugins on Windows and Mac (2027 Guide)</h1>
+  <div class="article-meta">
+    <span>By Augmented Signals</span>
+    <span>December 21, 2026</span>
+    <span>9 min read</span>
+  </div>
+
+  <p>You downloaded a plugin, opened your DAW, and... nothing. It's not in the list. This happens to everyone, and it's almost always one of a handful of fixable things: the plugin is in the wrong folder, the DAW hasn't rescanned, or your operating system is blocking it.</p>
+
+  <p>This guide walks through installing VST3 plugins on Windows and Mac, getting every major DAW to find them, and fixing the plugins that refuse to show up.</p>
+
+  <div class="note-box">
+    <p><strong>Short answer:</strong> on Windows, put the <code>.vst3</code> file or folder in <code>C:\Program Files\Common Files\VST3</code>. On Mac, put it in <code>/Library/Audio/Plug-Ins/VST3</code> (all users) or <code>~/Library/Audio/Plug-Ins/VST3</code> (just you). Then rescan plugins in your DAW.</p>
+  </div>
+
+  <h2>VST3, VST2, AU: What's the Difference?</h2>
+  <p>These are plugin formats: different ways for an effect or instrument to talk to your DAW. The plugin sounds the same in every format.</p>
+  <ul>
+    <li><strong>VST3</strong> is Steinberg's current standard, supported by almost every DAW on Windows and Mac. Files end in <code>.vst3</code>, and they always go in one fixed system folder, which is why VST3 is the most reliable format to install.</li>
+    <li><strong>VST2</strong> is the older format. Files end in <code>.dll</code> on Windows. There's no single standard folder, so DAWs often need to be pointed at the right place. New plugins are increasingly VST3-only.</li>
+    <li><strong>AU (Audio Units)</strong> is Apple's format, Mac only. Files end in <code>.component</code>. <strong>Logic Pro and GarageBand only support AU</strong>, not VST3.</li>
+    <li><strong>Standalone</strong> means the plugin also runs as its own app, without a DAW. Handy for quick tests.</li>
+  </ul>
+  <p>If a plugin offers several formats, install VST3 for your DAW, and AU too if you use Logic.</p>
+
+  <h2>Where VST3 Plugins Go</h2>
+  <div class="table-scroll">
+  <table class="compare">
+    <tr><th>System</th><th>Folder</th><th>Notes</th></tr>
+    <tr><td>Windows (64-bit)</td><td><code>C:\Program Files\Common Files\VST3</code></td><td>The standard. Every modern DAW scans it.</td></tr>
+    <tr><td>Windows (32-bit plugins)</td><td><code>C:\Program Files (x86)\Common Files\VST3</code></td><td>Only for 32-bit plugins in 32-bit hosts. Rarely needed today.</td></tr>
+    <tr><td>Mac (all users)</td><td><code>/Library/Audio/Plug-Ins/VST3</code></td><td>Needs an admin password to copy into.</td></tr>
+    <tr><td>Mac (your account only)</td><td><code>~/Library/Audio/Plug-Ins/VST3</code></td><td>Inside your home folder. No admin needed.</td></tr>
+    <tr><td>Mac AU (for Logic)</td><td><code>/Library/Audio/Plug-Ins/Components</code></td><td>Or <code>~/Library/Audio/Plug-Ins/Components</code>.</td></tr>
+  </table>
+  </div>
+
+  <h2>How to Install a VST3 Plugin on Windows</h2>
+  <h3>Option 1: Run the installer</h3>
+  <p>If the download is a <code>.exe</code> or <code>.msi</code> installer, run it and accept the default VST3 location. That's it.</p>
+  <p>Many free and indie plugins aren't code-signed, so Windows SmartScreen may show "Windows protected your PC". If you trust the source, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+
+  <h3>Option 2: Copy it by hand (ZIP downloads)</h3>
+  <ol>
+    <li>Right-click the ZIP and choose <strong>Extract All</strong>. Don't run plugins from inside a ZIP.</li>
+    <li>Find the <code>.vst3</code> item. On Windows it may be a single file or a folder whose name ends in <code>.vst3</code>. Either way, it's the whole thing you need.</li>
+    <li>Open File Explorer and go to <code>C:\Program Files\Common Files\VST3</code>. If the folder doesn't exist, create it.</li>
+    <li>Copy the <code>.vst3</code> file or folder in. Windows will ask for administrator permission; click <strong>Continue</strong>.</li>
+    <li>Open your DAW and rescan (see the DAW section below).</li>
+  </ol>
+  <p><strong>Tip:</strong> Don't move just the inner file out of a <code>.vst3</code> folder. Copy the top-level <code>.vst3</code> folder as it is; the structure inside matters.</p>
+
+  <h2>How to Install a VST3 Plugin on Mac</h2>
+  <h3>Option 1: Run the installer</h3>
+  <p>If the download is a <code>.pkg</code> or a disk image with an installer, run it and follow the steps. Installers normally put VST3, AU and standalone versions in the right places for you.</p>
+
+  <h3>Option 2: Copy it by hand</h3>
+  <ol>
+    <li>Double-click the ZIP to unzip it. You'll get a <code>.vst3</code> bundle (it looks like a single file on Mac).</li>
+    <li>In Finder, press <strong>Shift + Command + G</strong> and paste <code>~/Library/Audio/Plug-Ins/VST3</code>, then press Return. (The Library folder is hidden by default; this is the quickest way in.)</li>
+    <li>Drag the <code>.vst3</code> bundle into that folder. If the VST3 folder doesn't exist, create it.</li>
+    <li>Open your DAW and rescan.</li>
+  </ol>
+
+  <h3>If macOS blocks the plugin</h3>
+  <p>Plugins that aren't notarized by Apple can be blocked the first time a DAW loads them, with a message that the developer can't be verified. Many free plugins fall into this group. To allow a plugin you trust:</p>
+  <ol>
+    <li>Try loading the plugin once in your DAW, so macOS registers the block.</li>
+    <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down, and click <strong>Allow Anyway</strong> (or <strong>Open Anyway</strong>) next to the plugin's name.</li>
+    <li>Restart your DAW and load the plugin again.</li>
+  </ol>
+  <p>If no "Allow" button appears, which can happen with bare <code>.vst3</code> bundles on recent macOS versions, you can remove the quarantine flag in Terminal. Only do this for plugins from a source you trust:</p>
+  <pre><code>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/PluginName.vst3</code></pre>
+  <p>Replace <code>PluginName.vst3</code> with the plugin's real name. If the name has spaces, put the file name in quotes, for example <code>~/Library/Audio/Plug-Ins/VST3/"Glitch in time.vst3"</code> (keep the <code>~/</code> outside the quotes), or simply type <code>xattr -dr com.apple.quarantine </code> and drag the plugin into the Terminal window. If the plugin is in <code>/Library</code> instead of <code>~/Library</code>, put <code>sudo</code> in front and enter your password.</p>
+
+  <h2>How to Make Your DAW Find the Plugin</h2>
+
+  <h3>Ableton Live</h3>
+  <p>Open <strong>Settings</strong> (Preferences in older versions) → <strong>Plug-Ins</strong>. Turn on <strong>Use VST3 Plug-in System Folders</strong>, then click <strong>Rescan</strong>. Holding Alt (Windows) or Option (Mac) while clicking Rescan forces a full rescan of every plugin. New plugins appear in the browser under Plug-Ins.</p>
+
+  <h3>FL Studio</h3>
+  <p>Open <strong>Options → Manage plugins</strong>. Make sure <strong>Verify plugins</strong> is ticked (FL Studio needs it to pick up <code>.vst3</code> files), then click <strong>Find installed plugins</strong>. New plugins show up in the browser under Plugin database → Installed → Effects (or Generators) → New. Tick the plugin's favorite box in the manager if you want it in the quick plugin menus.</p>
+
+  <h3>Reaper</h3>
+  <p>Open <strong>Options → Preferences → Plug-ins → VST</strong>. Check that the VST3 folder is in the plug-in path list, then click <strong>Re-scan</strong>. Reaper's defaults usually include the standard VST3 folders.</p>
+
+  <h3>Cubase and Nuendo</h3>
+  <p>Steinberg's own hosts scan the VST3 folder automatically at startup. If a plugin is missing, open <strong>Studio → VST Plug-in Manager</strong> and check the blocklist: plugins that fail a scan are hidden there and can be reactivated.</p>
+
+  <h3>Bitwig Studio</h3>
+  <p>Bitwig scans the standard VST3 folders automatically. Check <strong>Settings → Locations</strong> to see the scanned folders and trigger a rescan. Bitwig also runs plugins in separate processes, so a crashing plugin won't take your whole session down.</p>
+
+  <h3>Studio One</h3>
+  <p>Studio One scans the standard VST3 folders at startup. Restart it after installing. If a plugin still doesn't appear, check the plugin locations and the blocklist in the options (Preferences on Mac) under <strong>Locations → VST Plug-Ins</strong>.</p>
+
+  <h3>Logic Pro and GarageBand</h3>
+  <p>Logic and GarageBand don't support VST3 at all. Install the <strong>AU</strong> version of the plugin into the Components folder, then restart Logic. Logic validates new AUs on launch, and you can recheck one in the Plug-in Manager.</p>
+
+  <h2>Plugin Not Showing Up? Troubleshooting Checklist</h2>
+  <ol>
+    <li><strong>Is it in the right folder?</strong> Check the table above. A common mistake is leaving the plugin in Downloads or inside the ZIP.</li>
+    <li><strong>Did you rescan?</strong> Most DAWs only notice new plugins after a rescan or a restart.</li>
+    <li><strong>Is VST3 enabled in your DAW?</strong> Ableton's VST3 system folder setting and FL Studio's Verify plugins option are the usual culprits.</li>
+    <li><strong>Was it blocklisted?</strong> If a plugin crashed during a scan, your DAW may have hidden it. Look for a blocklist or "failed plugins" list and rescan it.</li>
+    <li><strong>Right build for your system?</strong> 32-bit plugins won't load in 64-bit DAWs without a bridge. On Apple Silicon Macs, Intel-only plugins only load if the DAW runs under Rosetta.</li>
+    <li><strong>Is it a VST3 at all?</strong> A <code>.dll</code> is VST2 and goes in a different folder. A <code>.component</code> is AU, for Logic and other Mac hosts.</li>
+    <li><strong>Missing system libraries (Windows)?</strong> Some plugins need the Microsoft Visual C++ Redistributable. If a plugin fails to load with no clear reason, installing the latest version from Microsoft often fixes it.</li>
+    <li><strong>Blocked by macOS?</strong> See the "If macOS blocks the plugin" steps above.</li>
+  </ol>
+
+  <h2>Try It: Install a Free Glitch Plugin</h2>
+  <p>Want to practise on something useful? <a href="/glitch-in-time/">Glitch in Time</a> is our free glitch, stutter and texture VST3 for Windows and Mac, with no account needed. There are three downloads:</p>
+  <ul>
+    <li><strong>Windows Setup.exe:</strong> run it and it installs the plugin for you.</li>
+    <li><strong>Windows Portable ZIP:</strong> extract it and copy the <code>Glitch in time.vst3</code> folder into <code>C:\Program Files\Common Files\VST3</code>. The ZIP also includes a standalone <code>.exe</code> and an optional <code>Install VST3.bat</code> that does the copy for you (right-click → Run as administrator).</li>
+    <li><strong>Mac VST3 ZIP:</strong> unzip, then copy <code>Glitch in time.vst3</code> to <code>~/Library/Audio/Plug-Ins/VST3/</code>. On first load, allow it in System Settings → Privacy &amp; Security.</li>
+  </ul>
+  <p>Then rescan in your DAW, drop it on a drum bus, and check out our guide on <a href="/blog/how-to-glitch-audio-ableton-fl-studio/">how to glitch audio in Ableton, FL Studio and Reaper</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <h3 class="faq-q">Where do VST3 plugins go on Windows?</h3>
+  <p>The standard folder is C:\Program Files\Common Files\VST3. Almost every DAW scans it automatically. A VST3 plugin can be a single .vst3 file or a .vst3 folder; either way, copy the whole thing into that folder.</p>
+  <h3 class="faq-q">Where do VST3 plugins go on Mac?</h3>
+  <p>Use /Library/Audio/Plug-Ins/VST3 to install for all users, or ~/Library/Audio/Plug-Ins/VST3 (inside your home folder) to install just for your account. Audio Unit versions go in the Components folder next to it.</p>
+  <h3 class="faq-q">Does Logic Pro support VST3?</h3>
+  <p>No. Logic Pro and GarageBand only load Audio Unit (AU) plugins. If a plugin only comes as VST3, you can't load it in Logic directly; look for an AU version of the plugin instead.</p>
+  <h3 class="faq-q">Why is my VST3 plugin not showing up in my DAW?</h3>
+  <p>The most common causes are: the plugin is in the wrong folder, the DAW has not rescanned yet, VST3 support is switched off in the DAW settings, the plugin failed a scan and was blocklisted, or it is a 32-bit or Intel-only build your setup can't load. Work through the troubleshooting checklist in this guide in that order.</p>
+  <h3 class="faq-q">Is VST3 better than VST2?</h3>
+  <p>For most users, yes. VST3 is the current Steinberg standard, it installs to one fixed system folder so DAWs find it reliably, and new plugins are increasingly VST3-only. If a plugin offers both, install the VST3 version unless your DAW only supports VST2.</p>
+
+  <div class="cta-box">
+    <h2 style="font-family:'Orbitron',sans-serif;color:#fff;margin-bottom:.75rem">Get Glitch in Time — Free</h2>
+    <p>Six tempo-synced glitch engines, bit crusher, granular delay and full automation. 64-bit VST3 + Standalone for Windows &amp; Mac. No account needed.</p>
+    <a href="/glitch-in-time/" class="btn btn-primary">→ Download Free</a>
+  </div>
+
+  <div class="related">
+    <h2>Related Articles</h2>
+    <div class="related-links">
+      <a href="/blog/best-free-glitch-vst-plugins-2026/">Best Free Glitch VST Plugins</a>
+      <a href="/blog/dblue-glitch-alternatives/">dBlue Glitch Alternatives</a>
+      <a href="/blog/how-to-glitch-audio-ableton-fl-studio/">How to Glitch Audio in Any DAW</a>
+    </div>
+  </div>
+</article>
+
+<footer style="text-align:center;padding:3rem 1.5rem 2rem;border-top:1px solid rgba(255,255,255,.06)">
+  <a href="/" class="brand" style="justify-content:center;margin-bottom:1.5rem;display:flex"><span class="brand-mark">◈</span><span class="brand-name">AUGMENTED&nbsp;SIGNALS</span></a>
+  <p style="color:#444;font-family:'Share Tech Mono',monospace;font-size:.75rem">© 2026 Augmented Signals</p>
+</footer>
+<script src="/js/main.js"></script>
+</body>
+</html>
