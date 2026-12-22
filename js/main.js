@@ -3,13 +3,16 @@
  * ============================================================ */
 
 /* ---- year ---------------------------------------------------- */
-document.getElementById("year").textContent = new Date().getFullYear();
+// Only the homepage has a #year element; other pages must not stop here.
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ============================================================ *
  *  Animated starfield + drifting particles background
  * ============================================================ */
 (() => {
   const canvas = document.getElementById("bg-canvas");
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
   let w, h, stars, dpr;
 

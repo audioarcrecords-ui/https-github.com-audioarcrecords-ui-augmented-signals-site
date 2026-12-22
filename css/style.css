@@ -295,7 +295,16 @@ h1,h2,h3{ font-family:"Orbitron", sans-serif; letter-spacing:.04em; }
   .plugin-card{ grid-template-columns:1fr; }
   .feature-grid{ grid-template-columns:1fr; }
   .form-row{ grid-template-columns:1fr; }
-  .nav-links{ gap:14px; }
+}
+
+/* Small screens: logo on its own row, menu links on the row below */
+@media (max-width:900px){
+  .nav{ flex-direction:column; gap:4px; padding:12px 14px 4px; }
+  .nav-links{ width:100%; max-width:520px; justify-content:space-between; flex-wrap:wrap; gap:0 10px; font-size:.75rem; letter-spacing:.02em; }
+  .nav-links a{ padding:10px 0; white-space:nowrap; }
+}
+@media (max-width:374px){
+  .nav-links{ font-size:.66rem; letter-spacing:0; gap:0 6px; }
 }
 
 /* ============================================================ *
