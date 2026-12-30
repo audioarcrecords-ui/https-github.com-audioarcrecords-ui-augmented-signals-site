@@ -27,7 +27,7 @@
   "author": { "@type": "Organization", "name": "Augmented Signals" },
   "publisher": { "@type": "Organization", "name": "Augmented Signals", "url": "https://augmentedsignals.com" },
   "datePublished": "2026-07-08",
-  "dateModified": "2026-07-08",
+  "dateModified": "2026-12-30",
   "mainEntityOfPage": "https://augmentedsignals.com/blog/ai-synthesis-music-production-guide/"
 }
 </script>
@@ -60,6 +60,9 @@
 .term-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1.25rem 1.5rem;margin:1.5rem 0}
 .term-box h3{font-family:'Orbitron',sans-serif;font-size:.85rem;color:#00e5ff;margin:0 0 .5rem}
 .term-box p{margin:0;font-size:.85rem}
+.plugin-img-wrap{width:100%;border-radius:8px;overflow:hidden;margin-bottom:.5rem;border:1px solid rgba(255,255,255,.08);background:#0a0a0e}
+.plugin-img-wrap img{width:100%;height:auto;display:block}
+.article-wrap .plugin-img-credit{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:#777;margin:0 0 1.25rem}
 </style>
 </head>
 <body>
@@ -103,6 +106,10 @@
   <h3>1. AI Patch Generation</h3>
   <p>The most common form. A trained model takes a text descriptor or audio reference and generates synthesizer parameters — oscillator types, filter settings, envelope curves, modulation routings — that produce a sound matching the input. You end up with a fully editable patch, not locked audio.</p>
   <p>This is what tools like <a href="/voidsynth/" style="color:#00e5ff">VoidSynth</a> use: describe a sound, get a patch, then sculpt it further. The AI saves you the hours of manual dial-turning that traditional sound design requires.</p>
+  <div class="plugin-img-wrap">
+    <img src="/assets/blog/ai-sound-design/voidsynth-ai-synth-hero.webp" alt="VoidSynth AI wavetable synthesizer plugin interface" width="1600" height="900" loading="lazy" />
+  </div>
+  <p class="plugin-img-credit">VoidSynth, our upcoming AI synth</p>
 
   <h3>2. Neural Audio Synthesis (End-to-End)</h3>
   <p>Tools like DDSP (Differentiable Digital Signal Processing) and NSynth generate audio directly from neural networks rather than traditional oscillators. The results can be striking — hybrid timbres that don't exist in nature — but the audio is harder to edit in traditional ways and tends to be less playable as a musical instrument.</p>
