@@ -129,6 +129,7 @@
 .related-links a:hover{border-color:#00e5ff}
 @media (max-width:640px){.shot{margin:2rem 0}.shot figcaption{margin:.7rem 0 0}}
 </style>
+<link rel="stylesheet" href="/css/waitlist.css" />
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -312,10 +313,21 @@
     <iframe src="https://www.youtube-nocookie.com/embed/_d1pCqukqTg?rel=0" title="I Typed Screaming Acid Lead and My Synth Built It | VoidSynth AI Engine" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
 
-  <div class="cta-box">
-    <h2 style="font-family:'Orbitron',sans-serif;color:#fff;margin-bottom:.75rem;border:none;padding:0">Describe it. Generate it. Play it.</h2>
-    <p>VoidSynth is our AI-powered wavetable, sample and granular synthesizer. Join the waitlist for early access and launch pricing.</p>
-    <a href="/voidsynth/" class="btn btn-primary">→ Explore VoidSynth &amp; Join the Waitlist</a>
+  <div class="wl-box" id="waitlist">
+    <h2>Describe it. Generate it. Play it.</h2>
+    <p>VoidSynth is our AI-powered wavetable, sample and granular synthesizer. Join the waitlist for early access and launch pricing. <a href="/voidsynth/">See VoidSynth →</a></p>
+    <form class="wl-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="d67c8a0f-b26d-40ae-9416-ef2a5f5c5e74" />
+      <input type="hidden" name="subject" value="new voidsynth waitlister" />
+      <input type="hidden" name="signup_page" value="article: AI sound design" />
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true" />
+      <div class="wl-row">
+        <input type="email" name="email" required autocomplete="email" placeholder="you@domain.com" aria-label="Your email" />
+        <button type="submit" class="btn vs-btn-primary">Join Waitlist ▸</button>
+      </div>
+      <div class="wl-captcha"></div>
+      <p class="wl-status" role="status"></p>
+    </form>
   </div>
 
   <div class="related">
@@ -333,5 +345,6 @@
   <p style="color:#444;font-family:'Share Tech Mono',monospace;font-size:.75rem">© 2026 Augmented Signals</p>
 </footer>
 <script src="/js/main.js"></script>
+<script src="/js/waitlist.js"></script>
 </body>
 </html>

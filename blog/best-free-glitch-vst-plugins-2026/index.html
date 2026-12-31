@@ -102,6 +102,7 @@
 .article-wrap .plugin-card{display:block;scroll-margin-top:7rem}
 .article-wrap p a,.article-wrap li a,.article-wrap td a{color:#7c6fff}
 </style>
+<link rel="stylesheet" href="/css/waitlist.css" />
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -337,6 +338,23 @@
     <a href="/glitch-in-time/" class="btn btn-primary">→ Get Glitch in Time Free</a>
   </div>
 
+  <div class="wl-box" id="waitlist">
+    <h2>Want a Synth You Can Talk To?</h2>
+    <p>Next up from us: <a href="/voidsynth/">VoidSynth</a>, a synth that builds sounds from a text prompt. Join the waitlist for early access and release-day pricing.</p>
+    <form class="wl-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="d67c8a0f-b26d-40ae-9416-ef2a5f5c5e74" />
+      <input type="hidden" name="subject" value="new voidsynth waitlister" />
+      <input type="hidden" name="signup_page" value="article: best free glitch plugins" />
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true" />
+      <div class="wl-row">
+        <input type="email" name="email" required autocomplete="email" placeholder="you@domain.com" aria-label="Your email" />
+        <button type="submit" class="btn vs-btn-primary">Join Waitlist ▸</button>
+      </div>
+      <div class="wl-captcha"></div>
+      <p class="wl-status" role="status"></p>
+    </form>
+  </div>
+
   <div class="related">
     <h2>Related Articles</h2>
     <div class="related-links">
@@ -356,5 +374,6 @@
   <p style="color:#444;font-family:'Share Tech Mono',monospace;font-size:.75rem">© 2026 Augmented Signals</p>
 </footer>
 <script src="/js/main.js"></script>
+<script src="/js/waitlist.js"></script>
 </body>
 </html>

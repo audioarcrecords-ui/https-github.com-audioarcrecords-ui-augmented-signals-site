@@ -106,6 +106,7 @@
 .dl-card-note a:hover{text-decoration:underline}
 .ui-badge{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.7rem;background:rgba(124,111,255,.15);border:1px solid rgba(124,111,255,.3);border-radius:3px;padding:.1rem .4rem;color:#a090ff;margin-right:.4rem;margin-bottom:.4rem}
 </style>
+<link rel="stylesheet" href="/css/waitlist.css" />
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -117,7 +118,7 @@
     <a href="/voidsynth/">VoidSynth</a>
     <a href="/#showcase">Glitch in Time</a>
     <a href="/#download">Download</a>
-    <a href="/#waitlist">Waitlist</a>
+    <a href="#waitlist">Waitlist</a>
     <a href="/blog/">Blog</a>
   </nav>
 </header>
@@ -277,10 +278,22 @@
     </div>
   </div>
 
-  <section class="section" style="text-align:center;padding:3rem 1.5rem">
-    <p style="color:#666;font-family:'Share Tech Mono',monospace;font-size:.9rem;margin-bottom:1rem">Also check out our upcoming AI synthesizer</p>
-    <a href="/voidsynth/" class="btn btn-ghost">Explore VoidSynth →</a>
-  </section>
+  <div class="wl-box" id="waitlist">
+    <h2>Want a Synth You Can Talk To?</h2>
+    <p>Next up from us: <a href="/voidsynth/">VoidSynth</a>, a synth that builds sounds from a text prompt. Join the waitlist for early access and release-day pricing.</p>
+    <form class="wl-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="d67c8a0f-b26d-40ae-9416-ef2a5f5c5e74" />
+      <input type="hidden" name="subject" value="new voidsynth waitlister" />
+      <input type="hidden" name="signup_page" value="Glitch in Time page" />
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true" />
+      <div class="wl-row">
+        <input type="email" name="email" required autocomplete="email" placeholder="you@domain.com" aria-label="Your email" />
+        <button type="submit" class="btn vs-btn-primary">Join Waitlist ▸</button>
+      </div>
+      <div class="wl-captcha"></div>
+      <p class="wl-status" role="status"></p>
+    </form>
+  </div>
 </main>
 
 <footer style="text-align:center;padding:3rem 1.5rem 2rem;border-top:1px solid rgba(255,255,255,.06)">
@@ -295,5 +308,6 @@
 </footer>
 
 <script src="/js/main.js"></script>
+<script src="/js/waitlist.js"></script>
 </body>
 </html>

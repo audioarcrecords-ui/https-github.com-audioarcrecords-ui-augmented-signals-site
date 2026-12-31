@@ -86,6 +86,7 @@
 .tag-list span{font-family:'Share Tech Mono',monospace;font-size:.75rem;background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.2);border-radius:4px;padding:.25rem .6rem;color:#aaa}
 .ai-badge{display:inline-block;background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(124,111,255,.15));border:1px solid rgba(0,229,255,.3);border-radius:20px;padding:.4rem 1rem;font-family:'Share Tech Mono',monospace;font-size:.8rem;color:#00e5ff;margin-bottom:1.5rem}
 </style>
+<link rel="stylesheet" href="/css/waitlist.css" />
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -97,7 +98,7 @@
     <a href="/voidsynth/">VoidSynth</a>
     <a href="/glitch-in-time/">Glitch in Time</a>
     <a href="/#download">Download</a>
-    <a href="/#waitlist">Waitlist</a>
+    <a href="#waitlist">Waitlist</a>
     <a href="/blog/">Blog</a>
   </nav>
 </header>
@@ -112,7 +113,20 @@
     <p class="eyebrow vs-eyebrow">// COMING SOON — VOIDSYNTH</p>
     <h1>Sculpt the Void.<br/><span class="vs-accent">Command the Signal.</span></h1>
     <p>Dual wavetable engines. Eleven FX modules. One synthesizer that thinks. VoidSynth is a next-generation AI wavetable synthesizer VST3 for Windows — built for producers who demand total control.</p>
-    <a href="/#waitlist" class="btn btn-primary btn-lg btn-vs">Join the Waitlist →</a>
+    <div id="waitlist" style="scroll-margin-top:110px">
+      <form class="wl-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d67c8a0f-b26d-40ae-9416-ef2a5f5c5e74" />
+        <input type="hidden" name="subject" value="new voidsynth waitlister" />
+        <input type="hidden" name="signup_page" value="VoidSynth page" />
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true" />
+        <div class="wl-row">
+          <input type="email" name="email" required autocomplete="email" placeholder="you@domain.com" aria-label="Your email" />
+          <button type="submit" class="btn vs-btn-primary">Join Waitlist ▸</button>
+        </div>
+        <div class="wl-captcha"></div>
+        <p class="wl-status" role="status"></p>
+      </form>
+    </div>
     <div class="tag-list">
       <span>AI-Powered</span><span>VST3 + Standalone</span><span>Windows 10/11</span><span>Coming Soon</span><span>Wavetable</span><span>Granular</span>
     </div>
@@ -166,7 +180,7 @@
     <div class="faq-section">
       <div class="faq-item">
         <h3>When will VoidSynth be released?</h3>
-        <p>VoidSynth is coming soon. Join the waitlist on our homepage to be the first to know — waitlist members get early access and release-day pricing.</p>
+        <p>VoidSynth is coming soon. Join the waitlist on this page to be the first to know — waitlist members get early access and release-day pricing.</p>
       </div>
       <div class="faq-item">
         <h3>How does the AI patch generation work?</h3>
@@ -190,7 +204,7 @@
   <div class="waitlist-hero">
     <h2>Be First in Line</h2>
     <p>Join the waitlist for early access, release notifications, and waitlist-only pricing.</p>
-    <a href="/#waitlist" class="btn btn-primary btn-lg btn-vs">Join the Waitlist →</a>
+    <a href="#waitlist" class="btn btn-primary btn-lg btn-vs">Join the Waitlist →</a>
   </div>
 
   <section class="section" style="text-align:center;padding:3rem 1.5rem">
@@ -211,5 +225,6 @@
 </footer>
 
 <script src="/js/main.js"></script>
+<script src="/js/waitlist.js"></script>
 </body>
 </html>

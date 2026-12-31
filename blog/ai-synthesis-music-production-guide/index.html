@@ -64,6 +64,7 @@
 .plugin-img-wrap img{width:100%;height:auto;display:block}
 .article-wrap .plugin-img-credit{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:#777;margin:0 0 1.25rem}
 </style>
+<link rel="stylesheet" href="/css/waitlist.css" />
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -168,10 +169,21 @@
   <div class="term-box"><h3>DDSP (Differentiable DSP)</h3><p>A Google research framework that allows traditional DSP components (oscillators, filters) to be controlled by neural networks and trained end-to-end. Enables timbral transfer and synthesis from audio examples.</p></div>
   <div class="term-box"><h3>Latent Space Interpolation</h3><p>In AI terms, "morphing" between two sounds by moving through the model's internal representation (latent space). Produces transitions that are musically coherent rather than just crossfading parameters.</p></div>
 
-  <div class="cta-box">
-    <h2 style="font-family:'Orbitron',sans-serif;color:#fff;margin-bottom:.75rem">VoidSynth — AI Wavetable Synthesizer</h2>
-    <p>The next generation of synthesis is coming. Dual oscillators, 11 FX modules, real-time AI patch generation. Join the waitlist for early access.</p>
-    <a href="/voidsynth/" class="btn btn-primary">→ Learn More &amp; Join Waitlist</a>
+  <div class="wl-box" id="waitlist">
+    <h2>VoidSynth — AI Wavetable Synthesizer</h2>
+    <p>The next generation of synthesis is coming. Dual oscillators, 11 FX modules, real-time AI patch generation. Join the waitlist for early access. <a href="/voidsynth/">See VoidSynth →</a></p>
+    <form class="wl-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="d67c8a0f-b26d-40ae-9416-ef2a5f5c5e74" />
+      <input type="hidden" name="subject" value="new voidsynth waitlister" />
+      <input type="hidden" name="signup_page" value="article: AI synthesis guide" />
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true" />
+      <div class="wl-row">
+        <input type="email" name="email" required autocomplete="email" placeholder="you@domain.com" aria-label="Your email" />
+        <button type="submit" class="btn vs-btn-primary">Join Waitlist ▸</button>
+      </div>
+      <div class="wl-captcha"></div>
+      <p class="wl-status" role="status"></p>
+    </form>
   </div>
 
   <div class="related">
@@ -189,5 +201,6 @@
   <p style="color:#444;font-family:'Share Tech Mono',monospace;font-size:.75rem">© 2026 Augmented Signals</p>
 </footer>
 <script src="/js/main.js"></script>
+<script src="/js/waitlist.js"></script>
 </body>
 </html>
